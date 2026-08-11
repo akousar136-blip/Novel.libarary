@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Novel Library</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f9;
+    color: #222;
+    transition: 0.3s;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin: 0 10px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+.theme-btn {
+    background: #222;
+    color: white;
+    padding: 9px 13px;
+    border-radius: 20px;
+}
+
+.hero {
+    text-align: center;
+    padding: 70px 20px;
+    background: linear-gradient(135deg, #eee8ff, #fff);
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    width: 90%;
+    max-width: 600px;
+    padding: 15px 20px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    font-size: 16px;
+    outline: none;
+}
+
+.categories {
+    text-align: center;
+    padding: 30px 15px 10px;
+}
+
+.category-btn {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 10px 18px;
+    margin: 5px;
+    border-radius: 25px;
+}
+
+.category-btn:hover {
+    background: #222;
+    color: white;
+}
+
+.books {
+    padding: 35px 7%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.book-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+}
+
+.book-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.book-info {
+    padding: 18px;
+}
+
+.genre {
+    color: #777;
+    font-size: 13px;
+}
+
+.book-info h3 {
+    margin: 8px 0;
+}
+
+.book-info p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.read-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: #222;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 30px;
+    background: #222;
+    color: white;
+}
+
+/* Dark Mode */
+
+body.dark {
+    background: #121212;
+    color: white;
+}
+
+body.dark header,
+body.dark .book-card,
+body.dark .category-btn {
+    background: #1e1e1e;
+    color: white;
+}
+
+body.dark nav a {
+    color: white;
+}
+
+body.dark .hero {
+    background: #181818;
+}
+
+body.dark .hero p,
+body.dark .book-info p,
+body.dark .genre {
+    color: #bbb;
+}
+
+body.dark .search-box {
+    background: #222;
+    color: white;
+    border-color: #444;
+}
+
+body.dark .category-btn {
+    border-color: #444;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .books {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 25px 12px;
+        gap: 12px;
+    }
+
+    .book-card img {
+        height: 230px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">📖 My Novel Library</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#books">Novels</a>
+        <a href="#about">About</a>
+
+        <button class="theme-btn" onclick="toggleTheme()">
+            🌙
+        </button>
+    </nav>
+
+</header>
+
+
+<section class="hero">
+
+    <h1>Discover Your Next Story</h1>
+
+    <p>
+        Read beautiful novels online and download your favorite books.
+    </p>
+
+    <input
+        type="text"
+        id="search"
+        class="search-box"
+        placeholder="🔍 Search novels by title or genre..."
+        onkeyup="searchBooks()"
+    >
+
+</section>
+
+
+<section class="categories">
+
+    <button class="category-btn" onclick="filterBooks('All')">
+        All
+    </button>
+
+    <button class="category-btn" onclick="filterBooks('Romance')">
+        Romance
+    </button>
+
+    <button class="category-btn" onclick="filterBooks('Drama')">
+        Drama
+    </button>
+
+    <button class="category-btn" onclick="filterBooks('Mystery')">
+        Mystery
+    </button>
+
+    <button class="category-btn" onclick="filterBooks('Thriller')">
+        Thriller
+    </button>
+
+</section>
+
+
+<section id="books" class="books"></section>
+
+
+<section id="about" style="text-align:center;padding:40px 20px;">
+
+    <h2>About My Novel Library</h2>
+
+    <p style="margin-top:10px;">
+        Welcome to my online novel library.
+        Read and discover amazing stories anytime.
+    </p>
+
+</section>
+
+
+<footer>
+
+    © 2026 My Novel Library
+    <br>
+    All Rights Reserved.
+
+</footer>
+
+
+<script>
+
+const books = [
+
+    {
+        title: "The Silent Promise",
+        genre: "Romance",
+        author: "Your Name",
+        description:
+        "A beautiful story about love, sacrifice and unexpected destiny.",
+        cover:
+        "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=500",
+        pdf:
+        "books/novel1.pdf"
+    },
+
+    {
+        title: "Broken Hearts",
+        genre: "Drama",
+        author: "Your Name",
+        description:
+        "A touching story of two people facing love, pain and difficult choices.",
+        cover:
+        "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500",
+        pdf:
+        "books/novel2.pdf"
+    },
+
+    {
+        title: "The Hidden Secret",
+        genre: "Mystery",
+        author: "Your Name",
+        description:
+        "A mysterious secret changes everything and leads to an unexpected truth.",
+        cover:
+        "https://images.unsplash.com/photo-1511108690759-009324a90311?w=500",
+        pdf:
+        "books/novel3.pdf"
+    },
+
+    {
+        title: "Midnight Danger",
+        genre: "Thriller",
+        author: "Your Name",
+        description:
+        "A thrilling story full of secrets, danger and unexpected twists.",
+        cover:
+        "https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=500",
+        pdf:
+        "books/novel4.pdf"
+    }
+
+];
+
+
+function displayBooks(list) {
+
+    const container = document.getElementById("books");
+
+    container.innerHTML = "";
+
+    if (list.length === 0) {
+
+        container.innerHTML =
+        "<h2>No novels found 😔</h2>";
+
+        return;
+    }
+
+    list.forEach(book => {
+
+        container.innerHTML += `
+
+        <div class="book-card">
+
+            <img
+                src="${book.cover}"
+                alt="${book.title}"
+            >
+
+            <div class="book-info">
+
+                <span class="genre">
+                    ${book.genre}
+                </span>
+
+                <h3>
+                    ${book.title}
+                </h3>
+
+                <p>
+                    ${book.description}
+                </p>
+
+                <p>
+                    <strong>Author:</strong>
+                    ${book.author}
+                </p>
+
+                <a
+                    href="${book.pdf}"
+                    target="_blank"
+                    class="read-btn"
+                >
+                    📖 Read PDF
+                </a>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+
+function searchBooks() {
+
+    const search =
+        document.getElementById("search")
+        .value
+        .toLowerCase();
+
+    const results = books.filter(book =>
+
+        book.title.toLowerCase().includes(search) ||
+
+        book.genre.toLowerCase().includes(search) ||
+
+        book.author.toLowerCase().includes(search)
+
+    );
+
+    displayBooks(results);
+}
+
+
+function filterBooks(category) {
+
+    if (category === "All") {
+
+        displayBooks(books);
+
+        return;
+    }
+
+    const filtered =
+        books.filter(book =>
+            book.genre === category
+        );
+
+    displayBooks(filtered);
+}
+
+
+function toggleTheme() {
+
+    document.body.classList.toggle("dark");
+
+    if (
+        document.body.classList.contains("dark")
+    ) {
+
+        localStorage.setItem("theme", "dark");
+
+    } else {
+
+        localStorage.setItem("theme", "light");
+
+    }
+
+}
+
+
+if (
+    localStorage.getItem("theme") === "dark"
+) {
+
+    document.body.classList.add("dark");
+
+}
+
+
+displayBooks(books);
+
+</script>
+
+</body>
+  </html>
